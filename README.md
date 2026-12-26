@@ -60,6 +60,10 @@ The Vercel entrypoint is explicitly configured in `pyproject.toml` as
 loads the FastAPI ASGI application as a serverless function and serves the
 static dashboard from the same application.
 
+Production URL:
+
+https://smart-biz-ai-dashboard.vercel.app
+
 To deploy from the CLI:
 
 ```powershell
