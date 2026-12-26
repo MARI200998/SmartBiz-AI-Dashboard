@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="SmartBiz AI e-commerce analytics dashboard">
+    <title>SmartBiz AI Analytics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/assets/styles.css">
+    <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <div class="brand">
+          <span class="brand-mark">S</span>
+          <div><strong>SmartBiz AI</strong><small>Analytics dashboard</small></div>
+        </div>
+        <nav>
+          <button class="nav-button active" data-tab="overview">Overview</button>
+          <button class="nav-button" data-tab="sales">Sales</button>
+          <button class="nav-button" data-tab="products">Products</button>
+          <button class="nav-button" data-tab="customers">Customers</button>
+          <button class="nav-button" data-tab="forecast">AI Forecast</button>
+          <button class="nav-button" data-tab="quality">Data Quality</button>
+        </nav>
+        <div class="filter-panel">
+          <h3>Filters</h3>
+          <label>Start date <input id="start-date" type="date"></label>
+          <label>End date <input id="end-date" type="date"></label>
+          <label>Countries
+            <select id="countries" multiple size="5"></select>
+          </label>
+          <label>Customer segments
+            <input id="clusters" type="range" min="2" max="6" value="4">
+            <span id="clusters-value">4</span>
+          </label>
+          <label>Forecast months
+            <input id="forecast-months" type="range" min="3" max="12" value="6">
+            <span id="forecast-value">6</span>
+          </label>
+          <button id="apply-filters" class="primary-button">Apply filters</button>
+        </div>
+      </aside>
+
+      <main>
+        <header class="hero">
+          <div>
+            <p class="eyebrow">AI-powered e-commerce intelligence</p>
+            <h1>SmartBiz Analytics</h1>
+            <p>Turn transactions into clear actions across sales, products, regions, and customers.</p>
+          </div>
+          <span id="status" class="status">Loading data...</span>
+        </header>
+
+        <section id="kpis" class="kpi-grid" aria-label="Key performance indicators"></section>
+        <section id="insights" class="insight-grid" aria-label="AI insights"></section>
+
+        <section class="tab-panel active" id="overview">
+          <div class="chart-grid two-thirds">
+            <article class="card"><div id="daily-chart" class="chart"></div></article>
+            <article class="card"><div id="country-chart" class="chart"></div></article>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="sales">
+          <div class="chart-grid">
+            <article class="card"><div id="monthly-chart" class="chart"></div></article>
+            <article class="card"><div id="heatmap-chart" class="chart"></div></article>
+          </div>
+        </section>
+
+        <section class="tab-panel" id="products">
+          <article class="card"><div id="product-chart" class="chart tall"></div></article>
+          <article class="card table-card"><h2>Top products</h2><div id="product-table"></div></article>
+        </section>
+
+        <section class="tab-panel" id="customers">
+          <article class="card"><div id="segment-chart" class="chart tall"></div></article>
+          <article class="card table-card"><h2>Segment summary</h2><div id="segment-table"></div></article>
+        </section>
+
+        <section class="tab-panel" id="forecast">
+          <article class="card"><div id="forecast-chart" class="chart tall"></div></article>
+          <article class="card table-card"><h2>Model coefficients</h2><div id="model-table"></div></article>
+        </section>
+
+        <section class="tab-panel" id="quality">
+          <article class="card table-card"><h2>Data quality</h2><div id="quality-table"></div></article>
+          <p class="source">Source: UCI Machine Learning Repository - Online Retail Dataset</p>
+        </section>
+      </main>
+    </div>
+    <script src="/assets/app.js"></script>
+  </body>
+</html>

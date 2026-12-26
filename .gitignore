@@ -25,4 +25,5 @@ data/processed/*
 !data/processed/.gitkeep
 data/database/*
 !data/database/.gitkeep
+!data/database/smartbiz.db
 .DS_Store

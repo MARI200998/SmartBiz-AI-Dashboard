@@ -23,10 +23,11 @@ def initialize_database(data: pd.DataFrame, path: Path = DATABASE_PATH) -> None:
 
 
 def load_transactions(path: Path = DATABASE_PATH) -> pd.DataFrame:
-    """Load transactions from SQLite."""
+    """Load transactions from SQLite in read-only mode."""
     if not path.exists():
         raise FileNotFoundError(f"SQLite database does not exist: {path}")
-    with sqlite3.connect(path) as connection:
+    uri = f"file:{path.resolve().as_posix()}?mode=ro"
+    with sqlite3.connect(uri, uri=True) as connection:
         data = pd.read_sql_query("SELECT * FROM transactions", connection)
     if "InvoiceDate" in data:
         data["InvoiceDate"] = pd.to_datetime(data["InvoiceDate"])
@@ -39,7 +40,8 @@ def database_is_ready(path: Path = DATABASE_PATH) -> bool:
     if not path.exists():
         return False
     try:
-        with sqlite3.connect(path) as connection:
+        uri = f"file:{path.resolve().as_posix()}?mode=ro"
+        with sqlite3.connect(uri, uri=True) as connection:
             result = connection.execute(
                 "SELECT COUNT(*) FROM sqlite_master "
                 "WHERE type='table' AND name='transactions'"
